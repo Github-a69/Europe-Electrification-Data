@@ -15,3 +15,5 @@ How is each resource adopted across different sectors?
 * Which sectors adopt more renewable energy, and which adopt less?
   
 * Which country adopts the most renewable energy, and which adopts the least?
+
+* Prediction : we are estimating the share of energy resource consumption using regression analysis and algorithms.
