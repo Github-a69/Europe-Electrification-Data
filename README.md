@@ -10,7 +10,6 @@ https://ember-energy.org/data/europe-electrification-data/
   
 * Energy Analysis:
 What is the most adopted energy resource across Europe in general, and what is the most adopted renewable energy resource?
-What is the energy resource with the highest share of consumption, and what is the lowest?
 How is each resource adopted across different sectors?
 
 * Sector Analysis :
