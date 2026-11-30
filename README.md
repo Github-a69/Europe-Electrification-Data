@@ -9,7 +9,7 @@ https://ember-energy.org/data/europe-electrification-data/
 * Energy Trend Over Time:  How renewable energy is adopted over time - > Has it increased significantly, slowly, or not steadily?  Has it largely replaced fossil fuels or only to a limited extent? Has fossil fuel decreased, increased, or remained stable?
   
 * Energy Analysis:
-What is the most adopted energy resource across Europe in general, and what is the most adopted renewable energy resource?
+What is the most adopted energy resource across Europe in general and what is the least ?
 How is each resource adopted across different sectors?
 
 * Sector Analysis :
