@@ -84,8 +84,8 @@ if menu == 'Overview':
 elif menu == 'Analysis' :
     tab1,tab2,tab3,tab4,tab5 = st.tabs(['Time Series','Energy by Sector','Energy by Fuel Type','Sector vs. Fuel', 'Summary'])
 
-     with tab1 :
-          with col6 :
+    with tab1 :
+         with col6 :
               year_fuel = df[df['fuel']!= 'Other'].groupby(['year', 'fuel'])['consumption_twh'].mean().reset_index()
 
               line = px.line(year_fuel,x='year',y='consumption_twh',color='fuel',color_discrete_map={'Renewables': 'mediumvioletred', 'Electricity':'fuchsia','Heat':'deeppink',
