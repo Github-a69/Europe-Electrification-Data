@@ -16,7 +16,7 @@ st.set_page_config(layout='wide',page_title='Europe Electrification')
 
 # loading the clean dataset
 
-df = pd.raed_csv('europe_data_clean.csv',index_col = False)
+df = pd.read_csv('europe_data_clean.csv',index_col = False)
 extra_trees = joblib.load('extra_trees.pkl')
 
 
