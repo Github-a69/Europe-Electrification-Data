@@ -1,0 +1,9 @@
+pandas
+numpy 
+plotly  
+datasist 
+scikit-learn
+category-encoders
+joblib 
+streamlit 
+streamlit-extras
