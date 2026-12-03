@@ -96,7 +96,7 @@ elif menu == 'Analysis' :
     
 
     with tab2:
-        with col7:
+         with col7:
             sector_group_2 = df[df['sector_name'] != 'All sectors' ].groupby('sector_name')['share_of_consumption_pct'].sum().reset_index().sort_values('share_of_consumption_pct',
                                                                                                                                   ascending=False)
                 bar_2 = px.bar(sector_group_2,x = 'sector_name', y = 'share_of_consumption_pct', title = 'Share of Consumption By Sector',
@@ -109,7 +109,7 @@ elif menu == 'Analysis' :
 
 
     with tab3:
-        with col8:
+         with col8:
             fuel_group = df[df['fuel'] != 'Other' ].groupby('fuel')['consumption_twh'].mean().reset_index().sort_values('consumption_twh',ascending=False)
             bar_3 = px.bar(fuel_group,x = 'fuel', y = 'consumption_twh', title = 'Average Energy Consumption By Fuel',
                       color_discrete_sequence=['lightskyblue'],barmode = 'group' )
@@ -134,7 +134,7 @@ elif menu == 'Analysis' :
 
     
     with tab5:
-        st.success(""" """)
+         st.success(""" """)
                
 
  # prediction page
