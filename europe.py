@@ -24,7 +24,7 @@ extra_trees = joblib.load('extra_trees.pkl')
 # overview page
 
 
-menu = radial_menu(options={ 'Overview': '📌', 'Analysis':'📊'  ,'Prediction': '📈')
+menu = radial_menu(options={ 'Overview': '📌', 'Analysis':'📊'  ,'Prediction': '📈'})
 
 st.write(f"**Selected:** `{result['selection']}`")
 
