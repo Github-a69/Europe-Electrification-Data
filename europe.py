@@ -174,33 +174,9 @@ else:
             st.table(df_prediction)
             result = extra_trees.predict(df_prediction)[0]
             prediction = extra_trees.predict(df_prediction)
-            st.success(f" Estimated Share of Energy :{prediction[0] % ")
+            st.success(f" Estimated Share of Energy :{prediction[0]} % ")
         except Exception as e:
             st.error(f"Prediction Error: {e}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-
-                                                 
-
 
 
 
