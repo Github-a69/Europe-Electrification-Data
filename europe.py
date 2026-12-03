@@ -90,8 +90,8 @@ elif menu == 'Analysis' :
 
               line = px.line(year_fuel,x='year',y='consumption_twh',color='fuel',color_discrete_map={'Renewables': 'mediumvioletred', 'Electricity':'fuchsia','Heat':'deeppink',
                 'Oil': 'skyblue','Coal':'yellowgreen','Gas':'dodgerblue','Other fossil':'deepskyblue'},
-               title='Average Energy Consumption by Fuel Type Over Time',markers= True)
-               st.plotly_chart(line,container_width=True)
+              title='Average Energy Consumption by Fuel Type Over Time',markers= True)
+              st.plotly_chart(line,container_width=True)
 
     
 
