@@ -18,23 +18,12 @@ from sklearn.pipeline import Pipeline
 
 st.set_page_config(layout='wide',page_title='Europe Electrification')
 
-# loading the clean dataset
+# loading the clean dataset and the model
 
 df = pd.read_csv('europe_data_clean.csv',index_col = False)
 
-import os
 
-st.write("Current directory:", os.getcwd())
-
-st.write("Root directory contents:")
-st.write(os.listdir("/mount/src/europe-electrification-data"))
-
-st.write("Model file search:")
-
-for root, dirs, files in os.walk("/mount/src/europe-electrification-data"):
-    for file in files:
-        if "extra_trees" in file.lower():
-            st.write(os.path.join(root, file))
+extra_trees = joblib.load('extra_trees.pkl')
 
 
 
@@ -43,7 +32,7 @@ for root, dirs, files in os.walk("/mount/src/europe-electrification-data"):
 
 menu = radial_menu(options={ 'Overview': '📌', 'Analysis':'📊'  ,'Prediction': '📈'})
 
-st.write(f"**Selected:** `{menut['selection']}`")
+st.write(f"**Selected:** `{menu['selection']}`")
 
 
 if menu == 'Overview':
