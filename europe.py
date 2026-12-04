@@ -140,7 +140,7 @@ elif page == 'Analysis' :
  # prediction page
 
 else:
-    st.image("https://www.istockphoto.com/photo/renewable-energy-concept-with-hand-holding-wooden-battery-icon-glowing-at-sunset-gm2254314376-667635911?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_bottom&utm_content=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Felectrificaion&utm_term=electrificaion%3A%3A%3A%3Aac87b2de-8892-446f-b150-a485fd6797d8")
+    st.image("https://unsplash.com/photos/a-digital-image-of-a-cell-phone-with-a-circuit-in-the-background-9VZ1AI7J6_E")
     
 
   
