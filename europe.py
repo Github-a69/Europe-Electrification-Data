@@ -22,7 +22,23 @@ st.set_page_config(layout='wide',page_title='Europe Electrification')
 
 df = pd.read_csv('europe_data_clean.csv',index_col = False)
 
+import os
+import traceback
+import joblib
 
+model_path = os.path.join(os.getcwd(), "extra_trees.pkl")
+
+st.write("Model path:", model_path)
+st.write("Exists:", os.path.isfile(model_path))
+st.write("Size:", os.path.getsize(model_path))
+
+try:
+    extra_trees = joblib.load(model_path)
+    st.success("Model loaded successfully!")
+
+except Exception:
+    st.code(traceback.format_exc())
+    st.stop()
 try:
     extra_trees = joblib.load('extra_trees.pkl')
 
