@@ -30,7 +30,7 @@ extra_trees = joblib.load('extra_trees.pkl')
 # overview page
 
 
-menu = radial_menu(options={ 'Overview': '📌', 'Analysis':'📊'  ,'Prediction': '📈'})
+menu =st.sidebar.radial_menu(options={ 'Overview': '📌', 'Analysis':'📊'  ,'Prediction': '📈'})
 
 st.write(f"**Selected:** `{menu['selection']}`")
 
@@ -47,7 +47,7 @@ if menu == 'Overview':
                     
     for col, meaning in cols.items():
         with st.sidebar.expander(col):
-            st.info(meaning)
+             st.info(meaning)
 
 
 
