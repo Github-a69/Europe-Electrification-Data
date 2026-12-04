@@ -43,7 +43,7 @@ for root, dirs, files in os.walk("/mount/src/europe-electrification-data"):
 
 menu = radial_menu(options={ 'Overview': '📌', 'Analysis':'📊'  ,'Prediction': '📈'})
 
-st.write(f"**Selected:** `{result['selection']}`")
+st.write(f"**Selected:** `{menut['selection']}`")
 
 
 if menu == 'Overview':
