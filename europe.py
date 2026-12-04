@@ -140,11 +140,6 @@ elif page == 'Analysis' :
  # prediction page
 
 else:
-    st.image("https://unsplash.com/photos/a-digital-image-of-a-cell-phone-with-a-circuit-in-the-background-9VZ1AI7J6_E")
-    
-
-  
-    
 
     # Filters
 
