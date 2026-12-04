@@ -106,6 +106,16 @@ elif page == 'Analysis' :
     
 
     with tab2:
+
+        col4,col5=st.columns(2)
+
+        sector_group = df[df['sector_name'] != 'All sectors' ].groupby('sector_name')['consumption_twh'].mean().reset_index().sort_values('consumption_twh',
+                                                                                                                                  ascending=False)
+        bar_1 = px.bar(sector_group,x = 'sector_name', y = 'consumption_twh', title = 'Average Energy Consumption By Sector',
+                  color_discrete_sequence=['deepskyblue'],barmode = 'group' )
+        st.plotly_chart(bar_1,use_container_width=True)
+
+        
          sector_group_2 = df[df['sector_name'] != 'All sectors' ].groupby('sector_name')['share_of_consumption_pct'].sum().reset_index().sort_values('share_of_consumption_pct',
                                                                                                                                   ascending=False)
          bar_2 = px.bar(sector_group_2,x = 'sector_name', y = 'share_of_consumption_pct', title = 'Share of Consumption By Sector',
