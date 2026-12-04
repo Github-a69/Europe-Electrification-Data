@@ -23,30 +23,18 @@ st.set_page_config(layout='wide',page_title='Europe Electrification')
 df = pd.read_csv('europe_data_clean.csv',index_col = False)
 
 import os
-import traceback
-import joblib
 
-model_path = os.path.join(os.getcwd(), "extra_trees.pkl")
+st.write("Current directory:", os.getcwd())
 
-st.write("Model path:", model_path)
-st.write("Exists:", os.path.isfile(model_path))
-st.write("Size:", os.path.getsize(model_path))
+st.write("Root directory contents:")
+st.write(os.listdir("/mount/src/europe-electrification-data"))
 
-try:
-    extra_trees = joblib.load(model_path)
-    st.success("Model loaded successfully!")
+st.write("Model file search:")
 
-except Exception:
-    st.code(traceback.format_exc())
-    st.stop()
-try:
-    extra_trees = joblib.load('extra_trees.pkl')
-
-except Exception as e:
-    st.error(f"Exception type: {type(e).__name__}")
-    st.code(repr(e))
-    st.stop()
-
+for root, dirs, files in os.walk("/mount/src/europe-electrification-data"):
+    for file in files:
+        if "extra_trees" in file.lower():
+            st.write(os.path.join(root, file))
 
 
 
