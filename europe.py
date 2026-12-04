@@ -1,6 +1,5 @@
 import pandas as pd
 import streamlit as st
-from streamlit_extras.radial_menu import *
 import plotly.express as px
 import joblib
 import category_encoders 
@@ -30,12 +29,10 @@ extra_trees = joblib.load('extra_trees.pkl')
 # overview page
 
 
-menu =radial_menu(options={ 'Overview': '📌', 'Analysis':'📊'  ,'Prediction': '📈'})
-
-st.write(f"**Selected:** `{menu['selection']}`")
+page =st.sidebar.radio("Select"'Overview',[ '📌', 'Analysis':'📊'  ,'Prediction': '📈'])
 
 
-if menu == 'Overview':
+if page == 'Overview':
     st.dataframe(df)
 
 
@@ -87,7 +84,7 @@ if menu == 'Overview':
 
 # analysis and visualization page
 
-elif menu == 'Analysis' :
+elif page == 'Analysis' :
     tab1,tab2,tab3,tab4,tab5 = st.tabs(['Time Series','Energy by Sector','Energy by Fuel Type','Sector vs. Fuel', 'Summary'])
 
     with tab1 :
