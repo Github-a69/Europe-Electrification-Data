@@ -16,17 +16,23 @@ from sklearn.pipeline import Pipeline
 # setting up streamlit dashboard and loading the data and the model 
 
 st.set_page_config(layout='wide',page_title='Europe Electrification')
+st.title('Europe Electrification - Energy Ember')
 
 # loading the clean dataset and the model
 
-df = pd.read_csv('europe_electrification_clean.csv',index_col = False)
+@st.cache_data
+def load_data():
+    return pd.read_csv('europe_electrification_clean.csv',index_col = False)
+
+df = load_data()
+
 
 
 @st.cache_resource  # loading and keeping model resource in memory instead of recreating it every time the app runs
 def load_model():
     return joblib.load('extra_trees.pkl')
 
-
+extra_trees = load_model()
 
 # overview page
 
@@ -162,10 +168,6 @@ else:
     
     # Prediction
 
-
-    extra_trees = load_model()
-    
-    
     if st.button("**Share of Energy Estimate**"):
         df_prediction = pd.DataFrame(data= [[year,country,sector,fuel,consumption]],columns=df.drop( 'share_of_consumption_pct',axis=1).columns)
         
