@@ -78,7 +78,7 @@ if page == 'Overview':
 
 
 
-    st.info("""This dataset tracks how quickly electricity is replacing fossil fuels in final energy use across 29 European countries.
+    st.success("""This dataset tracks how quickly electricity is replacing fossil fuels in final energy use across 29 European countries.
     It contains final energy consumption by sector and subsector, the share of electricity in that consumption, domestic heat pump sales and stock, electric vehicle deployment, 
     and the fossil fuel use avoided by electrification.""")
 
@@ -95,7 +95,7 @@ elif page == 'Analysis' :
          line = px.line(year_fuel,x='year',y='consumption_twh',color='fuel',color_discrete_map={'Renewables': 'mediumvioletred', 'Electricity':'fuchsia','Heat':'deeppink',
                 'Oil': 'skyblue','Coal':'yellowgreen','Gas':'dodgerblue','Other fossil':'deepskyblue'},
          title='Average Energy Consumption by Fuel Type Over Time',markers= True)
-         st.plotly_chart(line,container_width=True)
+         st.plotly_chart(line,use_container_width=True)
 
     
 
@@ -104,7 +104,7 @@ elif page == 'Analysis' :
                                                                                                                                   ascending=False)
          bar_2 = px.bar(sector_group_2,x = 'sector_name', y = 'share_of_consumption_pct', title = 'Share of Consumption By Sector',
                   color_discrete_sequence=['cornflowerblue'],barmode = 'group' )
-         st.plotly_chart(bar_2,container_width=True)
+         st.plotly_chart(bar_2,use_container_width=True)
 
 
 
@@ -116,7 +116,7 @@ elif page == 'Analysis' :
          bar_3 = px.bar(fuel_group,x = 'fuel', y = 'consumption_twh', title = 'Average Energy Consumption By Fuel',
                       color_discrete_sequence=['lightskyblue'],barmode = 'group' )
 
-         st.plotly_chart(bar_3,container_width=True)
+         st.plotly_chart(bar_3,use_container_width=True)
 
 
 
@@ -128,7 +128,7 @@ elif page == 'Analysis' :
          sector_fuel =  df_fuel[(df_fuel['sector_name'] != 'All sectors' ) &(df_fuel['fuel']!= 'Other')].groupby(['sector_name', 'fuel']).size().reset_index(name='count')
          bar_4 = px.bar(sector_fuel,x = 'sector_name',  y='count', color ='fuel', title = ' Sector vs. Fuel Type',
                             color_discrete_map={'Renewables': 'mediumvioletred', 'Nonrenewables': 'skyblue'},  barmode = 'group' )
-         st.plotly_chart(bar_4,container_width=True)
+         st.plotly_chart(bar_4,use_container_width=True)
 
 
 
