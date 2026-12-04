@@ -3,7 +3,7 @@ numpy
 plotly  
 datasist 
 streamlit 
-streamlit-extras
+
 
 category-encoders==2.11.2
 scikit-learn==1.6.1
