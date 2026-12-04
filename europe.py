@@ -19,7 +19,7 @@ st.set_page_config(layout='wide',page_title='Europe Electrification')
 
 # loading the clean dataset and the model
 
-df = pd.read_csv('europe_data_clean.csv',index_col = False)
+df = pd.read_csv('europe_electrification_clean.csv',index_col = False)
 
 
 @st.cache_resource  # loading and keeping model resource in memory instead of recreating it every time the app runs
