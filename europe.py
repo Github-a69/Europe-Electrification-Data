@@ -22,7 +22,9 @@ st.set_page_config(layout='wide',page_title='Europe Electrification')
 df = pd.read_csv('europe_data_clean.csv',index_col = False)
 
 
-extra_trees = joblib.load('extra_trees.pkl')
+@st.cache_resource  # loading and keeping model resource in memory instead of recreating it every time the app runs
+def load_model():
+    return joblib.load('extra_trees.pkl')
 
 
 
@@ -88,6 +90,8 @@ elif page == 'Analysis' :
     tab1,tab2,tab3,tab4,tab5 = st.tabs(['Time Series','Energy by Sector','Energy by Fuel Type','Sector vs. Fuel', 'Summary'])
 
     with tab1 :
+
+        col6= st.columns(1)
          with col6 :
               year_fuel = df[df['fuel']!= 'Other'].groupby(['year', 'fuel'])['consumption_twh'].mean().reset_index()
 
@@ -99,6 +103,7 @@ elif page == 'Analysis' :
     
 
     with tab2:
+        col7= st.columns(1)
          with col7:
               sector_group_2 = df[df['sector_name'] != 'All sectors' ].groupby('sector_name')['share_of_consumption_pct'].sum().reset_index().sort_values('share_of_consumption_pct',
                                                                                                                                   ascending=False)
@@ -112,6 +117,7 @@ elif page == 'Analysis' :
 
 
     with tab3:
+        col8= st.columns(1)
          with col8:
               fuel_group = df[df['fuel'] != 'Other' ].groupby('fuel')['consumption_twh'].mean().reset_index().sort_values('consumption_twh',ascending=False)
               bar_3 = px.bar(fuel_group,x = 'fuel', y = 'consumption_twh', title = 'Average Energy Consumption By Fuel',
@@ -122,6 +128,7 @@ elif page == 'Analysis' :
 
 
     with tab4:
+        col9= st.columns(1)
          with col9:
              
               fuel_map = {'Coal':'Nonrenewables','Gas':'Nonrenewables','Other fossil':'Nonrenewables','Oil':'Nonrenewables',
@@ -170,6 +177,9 @@ else:
     
     # Prediction
 
+
+    extra_trees = load_model()
+    
     if st.button("**Share of Energy Estimate**"):
         df_prediction = pd.DataFrame(data= [[year,country,sector,fuel,consumption]],
                     columns=df.drop( 'share_of_consumption_pct',axis=1).columns)
