@@ -11,13 +11,12 @@ from sklearn.pipeline import Pipeline
 
 import os
 
-file_path = 'europe_data_clean.csv'
+st.write("Working directory:", os.getcwd())
+st.write("Files:", os.listdir())
+st.write("Model exists:", os.path.exists("extra_trees.pkl"))
 
-with open(file_path, 'rb') as f:
-    first_bytes = f.read(200)
-
-st.write("File size:", os.path.getsize(file_path))
-st.write("First bytes:", first_bytes)
+if os.path.exists("extra_trees.pkl"):
+    st.write("Model size:", os.path.getsize("extra_trees.pkl"))
 
 
 
