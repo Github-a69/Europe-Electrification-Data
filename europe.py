@@ -29,7 +29,7 @@ extra_trees = joblib.load('extra_trees.pkl')
 # overview page
 
 
-page =st.sidebar.radio("Select"'Overview',[ '📌', 'Analysis':'📊'  ,'Prediction': '📈'])
+page =st.sidebar.radio("Select",[ 'Overview', 'Analysis'  ,'Prediction'])
 
 
 if page == 'Overview':
