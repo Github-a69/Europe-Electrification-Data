@@ -20,7 +20,7 @@ st.title('Europe Electrification - Energy Ember')
 
 # loading the clean dataset and the model
 
-@st.cache_data
+@st.cache_data  # loading and keeping dataset in memory instead of recreating it every time the app runs
 def load_data():
     return pd.read_csv('europe_electrification_clean.csv',index_col = False)
 
@@ -74,7 +74,7 @@ if page == 'Overview':
     
     with col2:
         with st.container(border=True):
-             st.metric('Average Exports Amount',avg_consumption, ' TWH')
+             st.metric('Average Energy Usage',avg_consumption, ' TWH')
 
     
     with col3:
