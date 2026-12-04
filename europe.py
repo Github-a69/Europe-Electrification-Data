@@ -140,7 +140,13 @@ elif page == 'Analysis' :
 
     
     with tab5:
-         st.success(""" """)
+         st.write("**Key Insights**")
+         st.info('Renewable Energy usage has incresed over time across Europe but it did not replace fossil fuel significantly and did not help decrease dependency on fossil fuels.')
+         st.info('Oil  and Gas still are the most adopted energy sources across europe despite the rise of different kinds and technologies of clean energy')
+         st.info('Industry sector has the highest share of Energ usage')
+         st.info('European countries adoption for renewable energy is quite similar , the do not vary in a notable way.')
+
+         
                
 
  # prediction page
