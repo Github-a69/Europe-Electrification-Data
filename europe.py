@@ -9,6 +9,18 @@ from category_encoders import BinaryEncoder
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.pipeline import Pipeline
 
+import os
+
+file_path = 'europe_data_clean.csv'
+
+with open(file_path, 'rb') as f:
+    first_bytes = f.read(200)
+
+st.write("File size:", os.path.getsize(file_path))
+st.write("First bytes:", first_bytes)
+
+
+
 
 # setting up streamlit dashboard and loading the data and the model 
 
