@@ -116,11 +116,11 @@ elif page == 'Analysis' :
         st.plotly_chart(bar_1,use_container_width=True)
 
         
-         sector_group_2 = df[df['sector_name'] != 'All sectors' ].groupby('sector_name')['share_of_consumption_pct'].sum().reset_index().sort_values('share_of_consumption_pct',
+        sector_group_2 = df[df['sector_name'] != 'All sectors' ].groupby('sector_name')['share_of_consumption_pct'].sum().reset_index().sort_values('share_of_consumption_pct',
                                                                                                                                   ascending=False)
-         bar_2 = px.bar(sector_group_2,x = 'sector_name', y = 'share_of_consumption_pct', title = 'Share of Consumption By Sector',
+        bar_2 = px.bar(sector_group_2,x = 'sector_name', y = 'share_of_consumption_pct', title = 'Share of Consumption By Sector',
                   color_discrete_sequence=['cornflowerblue'],barmode = 'group' )
-         st.plotly_chart(bar_2,use_container_width=True)
+        st.plotly_chart(bar_2,use_container_width=True)
 
 
 
