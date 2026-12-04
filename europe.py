@@ -161,7 +161,7 @@ else:
     fuel =st.sidebar.selectbox('**Fuel**',df['fuel'].unique())
 
 
-    consumption = st.sidebar.slider('consumption_twh',min_value=float(df['consumption_twh)'].min()),
+    consumption = st.sidebar.slider('consumption_twh',min_value=float(df['consumption_twh'].min()),
                                                     max_value= float(df['consumption_twh'].max()))
 
 
