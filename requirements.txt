@@ -2,8 +2,9 @@ pandas
 numpy 
 plotly  
 datasist 
-scikit-learn
-category-encoders
-joblib 
 streamlit 
 streamlit-extras
+
+category-encoders==2.11.2
+scikit-learn==1.6.1
+joblib==1.6.0
