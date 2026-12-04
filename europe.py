@@ -164,13 +164,17 @@ else:
 
 
     extra_trees = load_model()
+    st.write("Model expects:", extra_trees.feature_names_in_)
     
     if st.button("**Share of Energy Estimate**"):
-        df_prediction = pd.DataFrame(data= [[year,country,sector,fuel,consumption]],
-                    columns=df.drop( 'share_of_consumption_pct',axis=1).columns)
+        df_prediction = pd.DataFrame(data= [[year,country,sector,fuel,consumption]],columns=df.drop( 'share_of_consumption_pct',axis=1).columns)
+        
+        
         try:
             st.table(df_prediction)
             result = extra_trees.predict(df_prediction)[0]
+            st.write("Prediction input columns:", result.columns.tolist())
+
             prediction = extra_trees.predict(df_prediction)
             st.success(f" Estimated Share of Energy :{prediction[0]} % ")
         except Exception as e:
