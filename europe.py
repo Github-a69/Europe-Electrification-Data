@@ -51,7 +51,7 @@ if page == 'Overview':
 
 
     # General KPIs
-    col1, col2, col3  = st.columns(4)
+    col1, col2, col3  = st.columns(3)
 
 
     avg_consumption = round(df['consumption_twh'].mean())
