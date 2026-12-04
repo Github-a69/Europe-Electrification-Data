@@ -9,14 +9,7 @@ from category_encoders import BinaryEncoder
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.pipeline import Pipeline
 
-import os
 
-st.write("Working directory:", os.getcwd())
-st.write("Files:", os.listdir())
-st.write("Model exists:", os.path.exists("extra_trees.pkl"))
-
-if os.path.exists("extra_trees.pkl"):
-    st.write("Model size:", os.path.getsize("extra_trees.pkl"))
 
 
 
@@ -28,7 +21,16 @@ st.set_page_config(layout='wide',page_title='Europe Electrification')
 # loading the clean dataset
 
 df = pd.read_csv('europe_data_clean.csv',index_col = False)
-extra_trees = joblib.load('extra_trees.pkl')
+
+
+try:
+    extra_trees = joblib.load('extra_trees.pkl')
+
+except Exception as e:
+    st.error(f"Exception type: {type(e).__name__}")
+    st.code(repr(e))
+    st.stop()
+
 
 
 
