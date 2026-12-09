@@ -57,7 +57,7 @@ if page == 'Overview':
 
 
     # General KPIs
-    col1, col2, col3  = st.columns(3)
+    col1, col2  = st.columns(2)
 
 
     avg_consumption = round(df['consumption_twh'].mean())
@@ -66,18 +66,13 @@ if page == 'Overview':
    
 
 
-    with col1:
-        with st.container(border=True):
-             st.metric("Tota Countries", 29)
-
-
     
-    with col2:
+    with col1:
         with st.container(border=True):
              st.metric('Average Energy Usage',avg_consumption, ' TWH')
 
     
-    with col3:
+    with col2:
         with st.container(border=True):
              st.metric("Average Fuel share", avg_share, "%")
 
