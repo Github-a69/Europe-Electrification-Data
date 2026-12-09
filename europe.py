@@ -79,9 +79,9 @@ if page == 'Overview':
 
 
 
-    st.success("""This dataset tracks how quickly electricity is replacing fossil fuels in final energy use across 29 European countries.
-    It contains final energy consumption by sector and subsector, the share of electricity in that consumption, domestic heat pump sales and stock, electric vehicle deployment, 
-    and the fossil fuel use avoided by electrification.""")
+    st.success("""This dataset from Energy Ember tracks how quickly electricity is replacing fossil fuels in final energy use across 29 European countries from 2000 to 2025.
+    It contains final energy consumption by sector and the share of electricity in that consumption. 
+    """)
 
 
 
